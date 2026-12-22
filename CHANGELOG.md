@@ -90,6 +90,8 @@ All notable changes to this project are documented in this file.
   documented control-free key contract.
 - GitHub Actions policy validation now rejects workflow-wide write permissions, requires checkout
   credentials to be disabled, and continues to require job timeouts and pinned action revisions.
+- Core's managed-host integration workflow now installs `orbit-cli` from its sibling checkout to
+  exercise the executable owner after removing Core's duplicate console-script declaration.
 - JSON-shaped structured Core mappings now validate nested keys as bounded printable text,
   preventing byte or control-bearing keys from bypassing event, diagnostic, administrative, and
   JSON serialization boundaries while preserving typed internal mapping keys.

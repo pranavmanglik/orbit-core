@@ -26,14 +26,16 @@ If a change establishes or revises an architectural convention, include an ADR.
 ## Development environment
 
 Orbit supports Python 3.11 through 3.14. Core's development dependency group uses the separately
-maintained `orbit-testing` package through the sibling path `../orbit-testing`; check out both
-repositories side by side before syncing. The test package is not a runtime dependency and is not
-bundled into the Core wheel. Hosted CI checks it out into the same sibling path. Then use the
-committed lockfile:
+maintained `orbit-testing` package through the sibling path `../orbit-testing`. The managed hosting
+integration test also launches the `orbit` command, which is owned by `orbit-cli`; check out all
+three repositories side by side. `orbit-cli` is installed into the Core development environment
+for that cross-package test, but is not a Core runtime dependency. Neither package is bundled into
+the Core wheel. Then use the committed lockfile:
 
 ```bash
 python -m pip install uv==0.12.13
 uv sync --frozen --extra dev --extra server
+uv run --no-sync python -m pip install -e ../orbit-cli
 uv lock --check
 ```
 

@@ -10,8 +10,9 @@ and failure semantics, and keep provider SDKs in plugin packages.
 
 The Core development dependency group resolves the separate `orbit-testing` package from
 `../orbit-testing`. Check out that repository beside Core before syncing; it is a development-only
-dependency and is not installed for applications using the Core wheel. CI supplies the same sibling
-workspace layout by checking out both repositories.
+dependency and is not installed for applications using the Core wheel. Managed hosting tests also
+launch the `orbit` command, owned by `orbit-cli`. CI checks out that sibling package and installs it
+into the Core development environment for those tests.
 
 Install the locked development environment and run the same checks as CI. It includes the
 production `server` extra so the opt-in Gunicorn/Uvicorn worker tests can run. For ordinary local
@@ -20,6 +21,7 @@ Uvicorn.
 
 ```bash
 uv sync --frozen --extra dev --extra server
+uv run --no-sync python -m pip install -e ../orbit-cli
 uv lock --check
 uv run --no-sync ruff check src tests scripts examples
 uv run --no-sync ruff format --check src tests scripts examples
