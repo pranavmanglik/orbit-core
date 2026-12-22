@@ -206,14 +206,12 @@ def test_built_core_wheel_contains_only_the_core_python_package(tmp_path: Path) 
     wheels = list(tmp_path.glob("*.whl"))
     assert len(wheels) == 1
     with ZipFile(wheels[0]) as wheel:
-        roots = {
-            member.split("/", maxsplit=1)[0]
-            for member in wheel.namelist()
-            if not member.endswith("/")
-        }
+        members = wheel.namelist()
+        roots = {member.split("/", maxsplit=1)[0] for member in members if not member.endswith("/")}
     metadata_roots = {name for name in roots if name.endswith(".dist-info")}
     assert roots == {"orbit"} | metadata_roots
     assert len(metadata_roots) == 1
+    assert not any(name.endswith(".dist-info/entry_points.txt") for name in members)
 
 
 def test_core_sources_do_not_import_provider_sdks() -> None:

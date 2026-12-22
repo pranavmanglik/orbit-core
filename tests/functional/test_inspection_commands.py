@@ -14,10 +14,8 @@
 """CLI inspection exposes composition without running service hooks."""
 
 import json
-import subprocess
 import sys
 import types
-from pathlib import Path
 
 import pytest
 from typer.testing import CliRunner
@@ -48,20 +46,3 @@ def test_inspection_commands_are_read_only(monkeypatch, command):
         assert value["application"]["name"] == "cli-inspection"
     if command == "dependencies":
         assert value[0]["id"]
-
-
-def test_installed_command_imports_application_from_working_directory(tmp_path):
-    (tmp_path / "local_application.py").write_text(
-        "from orbit import Application, ApplicationConfig\n"
-        'application = Application(ApplicationConfig(name="local-console"))\n'
-    )
-    result = subprocess.run(
-        [str(Path(sys.executable).with_name("orbit")), "check", "local_application:application"],
-        cwd=tmp_path,
-        capture_output=True,
-        text=True,
-        timeout=10,
-        check=False,
-    )
-    assert result.returncode == 0, result.stderr
-    assert "valid" in result.stdout

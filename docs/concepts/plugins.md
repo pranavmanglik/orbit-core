@@ -73,6 +73,15 @@ registration; required dependencies must be installed and form an acyclic graph,
 dependencies participate in ordering only when present. `PluginRegistry.with_capability()`
 provides deterministic capability discovery.
 
+Plugins may also declare a bounded tuple of Core `ControlAction` values before registration. A
+control action carries typed primitive input definitions and an async handler that returns a
+bounded `ControlResult`. Core validates and snapshots these declarations with the plugin; the
+separate `orbit-cli` distribution renders them in its local terminal interface. A disabled plugin's
+actions are not offered by the CLI. The `destructive` flag requests a second UI confirmation only;
+it is not authorization. Handlers must enforce provider permissions and applicable security policy
+at the operation boundary. Action summaries must not contain credentials, request bodies, or other
+sensitive values.
+
 Rust, C++, Go, and JavaScript/TypeScript plugins are an ecosystem goal, not a capability of this
 loader today. A Pydantic metadata model and Python `Protocol` do not define a cross-language ABI or
 wire contract. Supporting foreign-language plugins requires an explicit, versioned boundary—such as

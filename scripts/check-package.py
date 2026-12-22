@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import configparser
 import email.message
 import email.parser
 import posixpath
@@ -126,6 +127,18 @@ def _check_wheel(path: Path) -> list[str]:
             errors.append(f"{path}: missing wheel record")
         if not any(name.endswith(".dist-info/licenses/LICENSE") for name in names):
             errors.append(f"{path}: missing packaged LICENSE file")
+        entry_points = [name for name in names if name.endswith(".dist-info/entry_points.txt")]
+        if len(entry_points) > 1:
+            errors.append(f"{path}: expected at most one entry-points metadata file")
+        elif entry_points:
+            parser = configparser.ConfigParser()
+            try:
+                parser.read_string(archive.read(entry_points[0]).decode("utf-8"))
+            except (UnicodeDecodeError, configparser.Error):
+                errors.append(f"{path}: entry-points metadata is invalid")
+            else:
+                if parser.has_section("console_scripts") and parser.items("console_scripts"):
+                    errors.append(f"{path}: orbit-core must not publish console scripts")
     return errors
 
 

@@ -18,7 +18,8 @@ Orbit Core currently provides the provider-neutral orchestration foundation for:
 - explicit lifecycle transitions, nested applications, health/readiness, diagnostics, and tasks;
 - ASGI request/response handling, routing metadata, limits, security primitives, and hosting;
 - plugin contracts, metadata, dependency ordering, capabilities, and lifecycle integration;
-- authenticated Admin Panel foundations and a Typer/Rich operator CLI;
+- authenticated Admin Panel foundations and command operations consumed by the separate
+  Typer/Rich `orbit-cli` distribution;
 - documentation, tests, type checks, coverage, repository security automation, and release checks.
 
 The current plugin host loads allowlisted Python entry points in-process. A cross-language plugin

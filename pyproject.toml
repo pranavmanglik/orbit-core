@@ -27,9 +27,6 @@ dependencies = [
   "rich>=13.8,<16",
 ]
 
-[project.scripts]
-orbit = "orbit.cli:app"
-
 [project.urls]
 Source = "https://github.com/orbit-projects/orbit-core"
 Issues = "https://github.com/orbit-projects/orbit-core/issues"

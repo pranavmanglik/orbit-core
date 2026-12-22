@@ -34,7 +34,7 @@ boundary owns the architecture that every Orbit application needs:
 - service contracts, lifecycle, health, and diagnostics;
 - routing integration, events, errors, and security contracts;
 - plugin registration, compatibility, and lifecycle integration;
-- the runtime, CLI foundation, and administrative foundations.
+- the runtime, command operations used by the CLI, and administrative foundations.
 
 The architectural layers are separately installable; each package depends only on the contracts
 it implements or consumes:
@@ -66,9 +66,10 @@ The Web runtime serves application routes and lifecycle-owned health endpoints. 
 foundation provides a protected HTML overview and, where authorized, inspection and operational
 endpoints over the same application, service, plugin, configuration, health, event, and diagnostic
 state. It is not the planned general CRUD and analytics dashboard (`orbit-admin`), which remains a
-separate, unimplemented optional package. The CLI delegates to the same Core models and contracts for
-local composition, validation, hosting, inspection, and operations. None of these surfaces should
-maintain a parallel application model.
+separate, unimplemented optional package. The `orbit-cli` distribution owns the installed `orbit`
+command and delegates to Core's command operations and models for local composition, validation,
+hosting, inspection, and operations. Core does not publish a competing console script. None of these
+surfaces should maintain a parallel application model.
 
 ## Web and hosting direction
 

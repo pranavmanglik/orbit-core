@@ -6,8 +6,10 @@ inspection. It deliberately does not own databases, brokers, identity providers,
 telemetry vendors. Those capabilities are installed as plugins and adapters against Core contracts.
 
 The project's complete architectural direction is recorded in the [project charter](docs/architecture/project-charter.md).
-Orbit Core is one foundational framework unit with three related surfaces: the web runtime, the
-first-class Admin surface, and the operator CLI. Core's opt-in Admin surface is a protected HTML
+Orbit Core is one foundational framework unit with the web runtime, the first-class Admin surface,
+and reusable operator command operations. The separate `orbit-cli` distribution owns the `orbit`
+console executable and terminal experience; `orbit-kit` installs it as part of the default developer
+setup. Core's opt-in Admin surface is a protected HTML
 overview plus typed inspection and operational endpoints; it is not a general business-data CRUD or
 analytics dashboard. That richer `orbit-admin` capability is planned as a separately installed
 package and is not implemented in the current workspaces. Orbit owns a small provider-neutral ASGI
@@ -62,7 +64,7 @@ async def version(request):
 runtime = Runtime(application)
 ```
 
-Save this as `app.py`, then run `uv run --no-sync orbit serve app:runtime`.
+Save this as `app.py`, install `orbit-cli` or `orbit-kit`, then run `orbit serve app:runtime`.
 The runtime owns startup and shutdown through ASGI lifespan. The hosting server owns sockets,
 TLS and worker processes. Routes and providers contributed by plugin setup are included before
 composition freezes. Production deployments should instead install the `server` extra to add
@@ -79,7 +81,8 @@ Gunicorn and `uvicorn-worker` for supervised multi-worker hosting.
 - Health probes share concurrent work, and component health is reflected in application state.
 - Admin access is disabled by default and requires an authenticator and explicit roles.
   Configuration secrets represented by Pydantic secret types are masked in inspection.
-- The CLI and admin endpoints inspect the same Core composition and state.
+- The CLI and admin endpoints inspect the same Core composition and state. The CLI distribution
+  composes Core's command operations and owns the installed `orbit` executable.
 
 These are orchestration guarantees, not a claim that an in-memory reference backend is durable or
 that a deployment has been load-tested. Production behavior comes from the selected plugins,

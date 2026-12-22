@@ -14,6 +14,14 @@
 """Plugin contracts, metadata, discovery, and registry."""
 
 from orbit.plugins.contracts import PluginContract
+from orbit.plugins.control import (
+    ControlAction,
+    ControlActionRegistry,
+    ControlHandler,
+    ControlInput,
+    ControlResult,
+    RegisteredControlAction,
+)
 from orbit.plugins.loader import discover_plugins
 from orbit.plugins.metadata import CORE_API_VERSION, PluginMetadata
 from orbit.plugins.plugin import Plugin
@@ -21,9 +29,15 @@ from orbit.plugins.registry import PluginRegistry
 
 __all__ = [
     "CORE_API_VERSION",
+    "ControlAction",
+    "ControlActionRegistry",
+    "ControlHandler",
+    "ControlInput",
+    "ControlResult",
     "Plugin",
     "PluginContract",
     "PluginMetadata",
     "PluginRegistry",
+    "RegisteredControlAction",
     "discover_plugins",
 ]

@@ -87,6 +87,32 @@ def test_documentation_scans_checked_out_sibling_package_sources_and_guides(
     assert examples not in documentation.public_api_roots()
 
 
+def test_documentation_scan_ignores_agent_and_tool_instructions(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Operational instructions are not user-facing project guides with H1 requirements."""
+    root = tmp_path / "Projects" / "orbit-core"
+    sibling = root.parent / "orbit-example"
+    root.mkdir(parents=True)
+    (sibling / ".codex" / "skills" / "sample").mkdir(parents=True)
+    (sibling / ".config" / "AGENTS").mkdir(parents=True)
+    (sibling / "AGENTS.md").write_text("<instructions>Use this package.</instructions>\n")
+    (sibling / ".codex" / "skills" / "sample" / "SKILL.md").write_text(
+        "<instructions>Use this skill.</instructions>\n"
+    )
+    (sibling / ".config" / "AGENTS" / "instructions.md").write_text(
+        "<instructions>Use these rules.</instructions>\n"
+    )
+    readme = sibling / "README.md"
+    readme.write_text("# Example package\n")
+
+    monkeypatch.setattr(documentation, "ROOT", root)
+    monkeypatch.setattr(documentation, "PYTHON_ROOTS", (root / "src",))
+    monkeypatch.setattr(documentation, "MARKDOWN_ROOTS", (root,))
+
+    assert documentation.markdown_files() == [readme]
+
+
 def test_public_documentation_errors_identify_missing_class_method_and_function_docs() -> None:
     """The documentation policy names every undocumented public API object."""
     tree = ast.parse(

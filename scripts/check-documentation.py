@@ -79,12 +79,24 @@ def sibling_python_roots() -> tuple[Path, ...]:
 
 
 def markdown_files() -> list[Path]:
-    """Return Core and sibling-package Markdown, excluding generated environments."""
+    """Return maintained project docs, excluding generated and operational instruction files."""
     return sorted(
         path
         for base in (*MARKDOWN_ROOTS, *sibling_workspaces())
         for path in base.rglob("*.md")
         if not GENERATED_DIRECTORIES.intersection(path.parts)
+        and not _is_operational_instruction(path)
+    )
+
+
+def _is_operational_instruction(path: Path) -> bool:
+    """Exclude agent and tool instruction files from user-facing documentation policy."""
+    if path.name == "AGENTS.md":
+        return True
+    parts = path.parts
+    return any(
+        parts[index : index + 2] in ((".codex", "skills"), (".config", "AGENTS"))
+        for index in range(len(parts) - 1)
     )
 
 

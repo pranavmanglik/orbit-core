@@ -1,5 +1,9 @@
 # Production deployment
 
+The `orbit` executable is provided by the separate `orbit-cli` distribution or the default
+`orbit-kit` bundle; it is not installed by a Core-only distribution. Install the Core `server`
+extra for managed Gunicorn hosting.
+
 Orbit's supported managed deployment is a reverse proxy or load balancer in front of
 Gunicorn, with `uvicorn_worker.UvicornWorker` hosting the Orbit ASGI application:
 

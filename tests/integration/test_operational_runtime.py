@@ -94,11 +94,11 @@ async def test_basic_auth_protects_builtin_admin_with_explicit_role():
     authenticator = BasicAuthenticator([credential])
     authorization = "Basic " + base64.b64encode(b"operator:secret").decode("ascii")
 
-    async with TestClient(Runtime(app, authenticator=authenticator)) as client:
-        anonymous = await client.request("GET", "https://orbit.test/admin/state")
+    async with TestClient(Runtime(app, authenticator=authenticator), scheme="https") as client:
+        anonymous = await client.request("GET", "/admin/state")
         authenticated = await client.request(
             "GET",
-            "https://orbit.test/admin/state",
+            "/admin/state",
             headers={"authorization": authorization},
         )
 

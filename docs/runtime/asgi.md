@@ -1,5 +1,8 @@
 # HTTP and ASGI operation
 
+The `orbit` command examples below require the separate `orbit-cli` distribution or the default
+`orbit-kit` bundle; `orbit-core` itself does not publish that executable.
+
 Expose `Runtime(application).asgi` or `ASGIApplication(application)` to a lifespan-enabled
 ASGI server. Application composition owns router freezing after plugin setup; lifespan does
 not freeze plugin-contributed routes prematurely.

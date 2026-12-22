@@ -23,8 +23,9 @@ class PluginContract(Protocol):
     """Minimal lifecycle contract for an optional Orbit plugin.
 
     A plugin may additionally expose ``setup(application)`` to register composition-time
-    contributions. That hook is optional and is deliberately not required by this protocol.
-    Plugins that want a default setup hook can subclass :class:`orbit.plugins.Plugin`.
+    contributions or a bounded ``control_actions`` tuple for local operator interfaces. These
+    contributions are optional and are deliberately not required by this protocol. Plugins that
+    want default fields and hooks can subclass :class:`orbit.plugins.Plugin`.
     """
 
     @property

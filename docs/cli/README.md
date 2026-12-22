@@ -1,5 +1,10 @@
 # Operator CLI
 
+Install `orbit-cli` or the default `orbit-kit` distribution to get the `orbit` executable. Only
+`orbit-cli` publishes that console script; `orbit-core` supplies the command operations and
+framework contracts that it composes. This keeps standalone Core and combined Kit installs from
+competing to write the same executable.
+
 CLI commands delegate to Core models and inspection. An explicit `module:attribute`
 target must reference an `Application` or `Runtime`. Loading it executes trusted local
 Python code. A newly imported object describes this process, not a remote worker.

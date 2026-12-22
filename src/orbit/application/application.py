@@ -49,6 +49,7 @@ from orbit.lifecycle import LifecyclePhase as Phase
 from orbit.lifecycle.transition import LifecycleTransition
 from orbit.plugins import PluginRegistry
 from orbit.plugins.contracts import PluginContract
+from orbit.plugins.control import ControlActionRegistry
 from orbit.routing import Router
 from orbit.runtime.tasks import TaskFailure, TaskSupervisor
 from orbit.security import PolicyEngine, RateLimiter
@@ -75,6 +76,7 @@ class Application:
         self.lifecycle = Lifecycle(observer_timeout=min(config.lifecycle_timeout, 1.0))
         self.services = ServiceRegistry()
         self.plugins = PluginRegistry()
+        self.control_actions = ControlActionRegistry()
         self.router = Router()
         self.diagnostics = Diagnostics()
         self._health_service = HealthService()
@@ -231,9 +233,25 @@ class Application:
         return namespace
 
     def register_plugin(self, plugin: PluginContract) -> None:
-        """Register an explicitly trusted plugin before configuration."""
+        """Register an explicitly trusted plugin and its bounded operator actions.
+
+        Control-action declarations are validated before plugin registration is committed so an
+        invalid batch cannot leave the application with a partially registered contribution.
+        """
         self.lifecycle.require(Phase.CREATED)
-        self.plugins.register(plugin)
+        actions = getattr(plugin, "control_actions", ())
+        prepared_actions = None
+        metadata = getattr(plugin, "metadata", None)
+        plugin_name = getattr(metadata, "name", None)
+        if actions != () and isinstance(plugin_name, str):
+            prepared_actions = self.control_actions._prepare(plugin_name, actions)  # noqa: SLF001
+        registered_metadata = self.plugins.register(plugin)
+        if actions != ():
+            if prepared_actions is None:
+                prepared_actions = self.control_actions._prepare(  # noqa: SLF001
+                    registered_metadata.name, actions
+                )
+            self.control_actions._commit(prepared_actions)  # noqa: SLF001
 
     def validate(self) -> None:
         """Validate component/provider graphs without acquiring resources."""

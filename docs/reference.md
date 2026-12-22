@@ -24,9 +24,9 @@ Use the focused package exports for the rest of Core:
 | `orbit.container` | Dependency injection and resource ownership | `Container`, `ContainerContract`, `Provider`, `Scope`, `ProviderResolution` |
 | `orbit.database` | Asynchronous SQL contracts and built-in SQLite | `SQLDatabase`, `SQLTransaction`, `SQLRow`, `SQLiteDatabase` |
 | `orbit.errors` | Structured problems and Core exception types | `OrbitProblem`, `ErrorResponse`, `OrbitError`, `ValidationError` |
-| `orbit.cli` | Typer/Rich operator command entry point | `app` |
+| `orbit.cli` | Core command operations composed by the separate `orbit-cli` executable | `app` |
 | `orbit.lifecycle` | Validated lifecycle phases and transitions | `Lifecycle`, `LifecycleObserver`, `LifecyclePhase` |
-| `orbit.plugins` | Plugin metadata, discovery, and composition | `Plugin`, `PluginContract`, `PluginMetadata`, `PluginRegistry` |
+| `orbit.plugins` | Plugin metadata, discovery, composition, and local operator actions | `Plugin`, `PluginContract`, `PluginMetadata`, `PluginRegistry`, `ControlAction`, `ControlActionRegistry`, `ControlInput`, `ControlResult` |
 | `orbit.routing` | Framework-neutral route metadata and dispatch | `Router`, `Route`, `RouteMetadata` |
 | `orbit.events` | Typed in-process event delivery and storage contracts | `Event`, `EventBus`, `Delivery`, `Subscription`, `EventStore` |
 | `orbit.state` | Runtime snapshots, namespaces, providers, and leases | `State`, `StateStore`, `StateProvider` |

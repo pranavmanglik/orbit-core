@@ -6,6 +6,15 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- The `orbit` console executable is now published only by `orbit-cli`. Core retains the reusable
+  scriptable command operations, while `orbit-cli` composes them with its terminal interface;
+  installing Core and CLI together no longer makes both distributions claim the same executable.
+  Core-only installs must add `orbit-cli` or use the default `orbit-kit` distribution for the
+  `orbit` command. See [ADR 0018](docs/architecture/adr/0018-cli-executable-ownership.md).
+- Core now provides bounded Pydantic plugin control-action contracts for the separate CLI, with
+  atomic registration and typed inputs/results. UI confirmation remains separate from provider
+  authorization. See [ADR 0019](docs/architecture/adr/0019-plugin-control-actions.md).
+
 - Optional JSON log formatting moved from Core into the separately installable `orbit-logging`
   package. Core retains diagnostic collection and task-local correlation contracts; applications
   now import `JSONFormatter` from `orbit_logging`.
@@ -51,6 +60,9 @@ All notable changes to this project are documented in this file.
 
 ### Fixed
 
+- The frozen development lock now includes the `orbit-testing[test]` test extra and current
+  security-fixed `certifi`, `filelock`, and `msgpack` versions, keeping `uv lock --check` and the
+  development dependency audit aligned with the declared test stack.
 - Tox's Python compatibility environments now install the optional server extra as well as the
   development extra, so CLI hosting tests exercise the declared Uvicorn/Gunicorn dependencies;
   each tox environment also writes to its own coverage data file when matrix jobs run in parallel.

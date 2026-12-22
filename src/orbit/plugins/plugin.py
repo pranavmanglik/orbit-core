@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from orbit.plugins.control import ControlAction
 from orbit.plugins.metadata import PluginMetadata
 
 if TYPE_CHECKING:
@@ -33,6 +34,7 @@ class Plugin:
     """
 
     metadata: PluginMetadata
+    control_actions: tuple[ControlAction, ...] = ()
 
     def setup(self, application: Application) -> None:
         """Optionally register contributions before application composition freezes."""
