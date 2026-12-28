@@ -29,8 +29,9 @@ application
 ```
 
 An application using embedded SQLite can install `orbit-data` and `orbit-sql` without installing
-`orbit-sql-postgres` or asyncpg. A direct plugin such as `orbit-jwt` can implement a Core contract
-without an additional capability package when a separate abstraction would not add useful reuse.
+`orbit-sql-postgres` or asyncpg. A direct plugin such as `orbit-auth-jwt` can implement a Core
+contract without an additional capability package when a separate abstraction would not add useful
+reuse.
 In either arrangement, Core never installs the optional package or provider dependency implicitly.
 
 SQLite is the deliberately small built-in local SQL baseline; server databases implement the same

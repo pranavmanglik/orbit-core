@@ -22,6 +22,8 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- Correct current authentication-adapter names and remove obsolete package-tier wording from the
+  security and ownership guides.
 - `ASGIApplication` accepts an optional Core `RouteAuthorizer` for matched route-role decisions.
   The default remains Core's deny-by-default `require_roles` behavior. This allows a separately
   installed identity package to own policy evaluation without adding it to Core dependencies.

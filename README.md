@@ -96,7 +96,8 @@ capabilities, enablement, and cleanup before the application enters its serving 
 [plugin contract](docs/concepts/plugins.md) before implementing an integration.
 
 `orbit-core` does not bundle optional packages. Current local workspaces include `orbit-data`,
-`orbit-cache`, `orbit-redis`, `orbit-sql`, `orbit-sql-postgres`, `orbit-jwt`, `orbit-security`,
+`orbit-cache`, `orbit-redis`, `orbit-sql`, `orbit-sql-postgres`, `orbit-auth`, `orbit-auth-jwt`,
+`orbit-auth-oauth2`, `orbit-auth-rbac`, `orbit-security`,
 `orbit-testing`, `orbit-metrics`, `orbit-prometheus`, `orbit-resilience`, `orbit-logging`,
 `orbit-devtools`, `orbit-gateway`, `orbit-kafka`, `orbit-migrations`, `orbit-mongo`,
 `orbit-nats`, `orbit-rabbitmq`, and `orbit-vector`. They are installed separately and remain
