@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Removed
+
+- Remove the private working-tree handoff notes and their scorecard-checker dependency.
+
 ### Added
 
 - Export `CompositionSnapshot`, `ProviderDescription`, and `inspect_composition` from

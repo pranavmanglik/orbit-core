@@ -63,5 +63,4 @@ local checklist a stable release. The fixed weighted score in
 progress metric for day-to-day hardening work.
 
 The latest recorded local validation is summarized in
-[`completion.md`](completion.md#azure-blob-storage-adapter-orbit-azure-storage-2026-10-05). Current branch and
-GitHub handoff details are in [`HANDOFF.md`](../../HANDOFF.md).
+[`completion.md`](completion.md#azure-blob-storage-adapter-orbit-azure-storage-2026-10-05).

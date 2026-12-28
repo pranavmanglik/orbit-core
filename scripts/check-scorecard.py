@@ -23,7 +23,6 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 SCORECARD = ROOT / "docs" / "development" / "completion-scorecard.toml"
 COMPLETION_DOC = ROOT / "docs" / "development" / "completion.md"
-HANDOFF_DOC = ROOT / "HANDOFF.md"
 STABILIZATION_DOC = ROOT / "docs" / "development" / "stabilization.md"
 DEVELOPMENT_README = ROOT / "docs" / "development" / "README.md"
 EXPECTED_AREAS = (
@@ -171,7 +170,6 @@ def documented_scorecard_errors(data: dict[str, Any]) -> list[str]:
     errors: list[str] = []
     try:
         completion_text = " ".join(COMPLETION_DOC.read_text(encoding="utf-8").split())
-        handoff_text = " ".join(HANDOFF_DOC.read_text(encoding="utf-8").split())
         stabilization_text = " ".join(STABILIZATION_DOC.read_text(encoding="utf-8").split())
         development_readme = " ".join(DEVELOPMENT_README.read_text(encoding="utf-8").split())
     except OSError as exc:
@@ -179,7 +177,6 @@ def documented_scorecard_errors(data: dict[str, Any]) -> list[str]:
     if " ".join(completion_summary.split()) not in completion_text:
         errors.append("completion.md score summary does not match completion-scorecard.toml")
     for name, content in (
-        ("HANDOFF.md", handoff_text),
         ("completion.md", completion_text),
         ("development README", development_readme),
     ):
