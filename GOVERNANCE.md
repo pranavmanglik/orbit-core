@@ -52,9 +52,10 @@ requires the repository's documented local and hosted evidence; an open mandator
 not waived by this policy. Release metadata, changelog entries, SBOMs, checksums, signatures, and
 provenance are reviewed as part of the release record.
 
-The [public roadmap](ROADMAP.md) tracks planned work and the
-[completion scorecard](docs/development/completion.md) records current Core evidence. Neither is a
-promise of a provider integration, production certification, or CNCF status.
+The [public roadmap](ROADMAP.md) tracks planned work. The
+[release readiness guide](docs/development/release-readiness.md) defines the evidence required for
+a stable release. Neither is a promise of a provider integration, production certification, or
+CNCF status.
 
 ## Amendments
 

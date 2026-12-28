@@ -108,7 +108,7 @@ for the explicit Core exceptions and package status.
 See [architecture](docs/architecture/overview.md), [dependency injection](docs/concepts/dependency-injection.md),
 [lifecycle](docs/concepts/lifecycle.md), [HTTP operation](docs/runtime/asgi.md),
 [admin](docs/admin/README.md), [CLI](docs/cli/README.md), and
-[release gates](docs/development/completion.md).
+[release gates](docs/development/release-readiness.md).
 
 The [public roadmap](ROADMAP.md) distinguishes implemented Core contracts from planned hardening,
 ecosystem plugins, cross-language plugin transport, and long-term CNCF readiness.

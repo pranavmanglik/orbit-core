@@ -217,7 +217,6 @@ def test_workflow_checker_requires_release_signing_and_complete_inputs(tmp_path:
     errors = _checker_module().errors_for(workflow)
     assert any("Sigstore signatures" in error for error in errors)
     assert any("complete dist artifact set" in error for error in errors)
-    assert any("fixed scorecard" in error for error in errors)
     assert any("checksums and the SBOM" in error for error in errors)
     assert any("CycloneDX SBOM" in error for error in errors)
     assert any("build provenance" in error for error in errors)

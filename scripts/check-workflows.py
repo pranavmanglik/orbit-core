@@ -140,7 +140,6 @@ def errors_for(path: Path) -> list[str]:
     if path.name == "release.yml":
         text = "\n".join(lines)
         required_release_markers = {
-            "scripts/check-scorecard.py": "release validation must verify the fixed scorecard",
             "scripts/check-release.py": "release validation must verify checksums and the SBOM",
             "dependencies.cdx.json": "release validation must generate a CycloneDX SBOM",
             "actions/attest-build-provenance@": "release artifacts must receive build provenance",
