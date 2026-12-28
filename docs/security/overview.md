@@ -8,9 +8,9 @@ authorization policies, and records bounded audit information without retaining 
 The provider-neutral `TokenValidationPolicy` is a frozen Pydantic model. Issuer and audience values
 are bounded, policy collections are capped at 1,024 entries, and clock skew is limited to one day,
 so issuer, audience, clock-skew, and required-scope rules cannot be changed after composition or
-made accidentally permissive through unbounded metadata. JWT signature verification through
-PyJWT is available separately as `orbit-jwt`; it implements Core's `TokenVerifier` contract and
-is not installed with Core.
+made accidentally permissive through unbounded metadata. JWT signature verification through PyJWT
+is available separately as `orbit-auth-jwt`; it implements Core's `TokenVerifier` contract and is
+not installed with Core.
 
 ## Trust boundaries
 
@@ -37,20 +37,13 @@ a substitute for a dedicated identity provider in a multi-user production system
 secret store, rotate credentials deliberately, and prefer a dedicated identity service for
 professional or federated security requirements.
 
-Optional provider-neutral request security policies are supplied by the separate `orbit-security`
-package; its current implementation is per-process HTTP rate limiting, not a full professional
-security suite. Concrete JWT and OAuth/OIDC integrations are separately installable adapters. Core
-Basic Auth remains available without installing those packages.
-
-Orbit has one optional `orbit-security` package for additional provider-neutral security policies;
-its current implementation provides request-level rate limiting only. Core's built-in security
-baseline remains available without installing that package. There are no separate Basic or
-Professional security package variants. Do not interpret the current rate-limit middleware as a
-complete security suite.
+The optional `orbit-security` package currently provides per-process HTTP rate limiting. Concrete
+JWT and OAuth/OIDC integrations are separately installable as `orbit-auth-jwt` and
+`orbit-auth-oauth2`; Core's Basic Auth baseline works without either package.
 
 The bearer authenticator accepts only syntactically valid bounded credentials and delegates
 verification to an injected `TokenVerifier`; duplicate `Authorization` fields are rejected rather
-than selecting the first value. The separately installable `orbit-jwt` adapter verifies JWT
+than selecting the first value. The separately installable `orbit-auth-jwt` adapter verifies JWT
 signatures through PyJWT. OAuth 2.0, OIDC, JWKS retrieval, external credential storage, key
 rotation, refresh tokens, sessions, and provider-specific claims belong in separately installable
 security integrations.

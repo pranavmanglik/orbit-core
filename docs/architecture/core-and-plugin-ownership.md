@@ -29,7 +29,7 @@ the orchestration contracts and provider-neutral runtime behavior used by option
 | Explicit SQL schema migration runner | Separate optional `orbit-migrations` workspace | It runs ordered async callbacks inside Core `SQLDatabase` transactions, tracks applied versions, and adds no database driver, ORM, or startup-time migration behavior. |
 | MongoDB document repositories and client lifecycle | Separate optional `orbit-mongo` workspace | It implements `orbit-data.Repository`, owns PyMongo Async configuration, and contributes a Core plugin that registers a lazy database resource. Core and `orbit-data` remain driver-independent. |
 | `BearerAuthenticator`, token validation/revocation, role policy, and bounded in-process rate limiting | Keep in Core | Core needs provider-neutral auth contracts and a safe local limiter for its own Admin Panel and ASGI baseline. This limiter is process-local; distributed/shared rate limiting remains an optional capability/adapter. |
-| `PyJWTVerifier` | Extracted to the separate `orbit-jwt` repository | It directly integrates the external PyJWT implementation. The adapter implements Core's `TokenVerifier` contract and owns its PyJWT dependency; Core no longer imports or exports the verifier. |
+| `PyJWTVerifier` | Extracted to the separate `orbit-auth-jwt` repository | It directly integrates the external PyJWT implementation. The adapter implements Core's `TokenVerifier` contract and owns its PyJWT dependency; Core no longer imports or exports the verifier. |
 | OAuth/OIDC/JWK models and provider protocols | Keep the provider-neutral contracts in Core | The current code validates standard protocol data but does not fetch keys, call an issuer, or implement an identity-vendor integration. Concrete issuer/network behavior belongs in Orbit plugins. |
 | `MetricsRegistry`, metric instruments, snapshots, diagnostic models, `Tracer`, and `TelemetrySink` contracts | Keep in Core | These are bounded, backend-neutral runtime diagnostics and extension points. |
 | Prometheus text rendering and `/metrics` handler | Extracted to the separate `orbit-prometheus` repository | The adapter consumes Core metric snapshots and contributes its route without making Prometheus formatting mandatory for Core users. It depends on the `orbit-metrics` capability package, following Core → capability → adapter layering. |
@@ -82,7 +82,10 @@ not yet published releases or stable APIs:
 | `orbit-kafka` | Optional aiokafka adapter for Core `EventTransport`, with manual commits after handler success, bounded retries, redacted errors, and Core-owned plugin shutdown. It does not claim exactly-once delivery or broker-backed test evidence. |
 | `orbit-rabbitmq` | Optional aio-pika adapter for Core `EventTransport`, with durable topic routing, publisher confirms, manual acknowledgements, bounded retries, optional dead-letter exchange, and Core-owned connection cleanup. No live-broker test is claimed. |
 | `orbit-nats` | Optional nats.py JetStream adapter for Core `EventTransport`, with durable explicit-ack consumers, bounded local pending buffers, server-limited redelivery, and Core-owned connection draining. It requires a pre-provisioned JetStream stream; no live-server test is claimed. |
-| `orbit-jwt` | PyJWT implementation of Core's `TokenVerifier` contract. |
+| `orbit-auth-jwt` | PyJWT implementation of Core's `TokenVerifier` contract. |
+| `orbit-auth-oauth2` | OAuth 2.0 authorization-code flow with PKCE and optional OIDC claim binding. |
+| `orbit-auth-rbac` | Exact role-to-permission evaluation over Orbit Auth principals. |
+| `orbit-auth` | Provider-neutral authentication and authorization capability used by the separate Auth adapters. |
 | `orbit-security` | Optional provider-neutral security-policy package. Its current implementation is request-level rate-limit middleware using Core's ASGI and local limiter contracts; new optional policies belong here when they do not require a vendor adapter. It does not duplicate Core's Basic Auth baseline. |
 | `orbit-testing` | Optional in-process ASGI client and response assertions for Core applications and plugin tests. |
 | `orbit-metrics` | Provider-neutral exporter contract over Core metric snapshots. |
@@ -105,7 +108,7 @@ named explicitly; that baseline does not imply the separate package or advanced 
 | `orbit-docs` | Core owns OpenAPI generation from Core route contracts and serves `/openapi.json`. No separate package exists; a future `orbit-docs` package may add optional rendered documentation or external documentation integrations without replacing this Core behavior. |
 | `orbit-streams` | No stream-processing package exists; Core's in-process event bus is not a substitute for stream-processing integrations. |
 | `orbit-cloud`, `orbit-kubernetes`, `orbit-discovery`, `orbit-config-server` | No cloud, orchestration, service-discovery, or centralized-configuration integration exists. |
-| `orbit-oauth2`, `orbit-rbac` | Core has provider-neutral OAuth/OIDC data and role/policy primitives; no separate provider or RBAC package exists. |
+| `orbit-rbac` | Implemented as the `orbit-auth-rbac` package, which evaluates exact role-to-permission grants. |
 | `orbit-observability` | Core has local diagnostic/metric/tracing primitives; `orbit-tracing` exports Core spans through OpenTelemetry. No unified observability capability joining metrics, logs, and traces exists. |
 | `orbit-scheduler`, `orbit-workers`, `orbit-lock` | Core supervises application-owned tasks; no scheduled-job, background-worker, or distributed-lock package exists. |
 | `orbit-storage` | Provider-neutral object-store capability implemented separately; no concrete backend is included. |
@@ -114,12 +117,9 @@ named explicitly; that baseline does not imply the separate package or advanced 
 | `orbit-search` | No Elasticsearch/OpenSearch integration exists. |
 
 Core's opt-in static-user Basic Auth remains the built-in baseline; it does not provide account
-management, federation, credential persistence, or a full security suite. Orbit has one optional
-`orbit-security` package for additional provider-neutral security policies. Its current
-implementation is request-level rate limiting only. There are no separate Basic or Professional
-security package variants; Core's baseline and the single optional package have distinct scopes.
-Concrete identity providers and vendor integrations remain separate packages such as `orbit-jwt`
-and the planned `orbit-oauth2`; they are not silently pulled in by `orbit-security`.
+management, federation, or credential persistence. The optional `orbit-security` package currently
+provides request-level rate limiting. JWT and OAuth integrations are separately installable as
+`orbit-auth-jwt` and `orbit-auth-oauth2`; Core does not install them implicitly.
 
 Each implemented sibling package owns its user documentation in that repository, beginning with
 the root `README.md` included in its distribution metadata. The README must explain its scope,
