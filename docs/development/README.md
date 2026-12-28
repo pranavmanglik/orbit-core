@@ -1,8 +1,7 @@
 # Development
 
-Track stabilization work using the evidence-based local and external checkpoints in
-[`stabilization.md`](stabilization.md). Keep these pass counts separate from the weighted stable
-release gate in [`completion.md`](completion.md).
+Use the [release readiness guide](release-readiness.md) for the evidence required before calling a
+Core release stable. A local validation result does not establish hosted or deployment behavior.
 
 Orbit Core changes are changes to a public orchestration contract. Identify the owning boundary
 before editing (application, container, plugin, adapter, ASGI, or observability), document lifecycle
@@ -27,7 +26,6 @@ uv run --no-sync ruff check src tests scripts examples
 uv run --no-sync ruff format --check src tests scripts examples
 uv run --no-sync mypy src/orbit
 uv run --no-sync python scripts/check-workflows.py
-uv run --no-sync python scripts/check-scorecard.py
 uv run --no-sync python scripts/check-model-boundaries.py
 uv run --no-sync pytest --cov=orbit --cov-report=term-missing
 uv run --no-sync python scripts/check-documentation.py
@@ -63,11 +61,6 @@ This reproduces the local artifact portion of the release workflow. Sigstore sig
 provenance, artifact upload, and their verification require the hosted workflow identity and
 services; they cannot be established by a local command.
 
-At the release decision, run `uv run --no-sync python scripts/check-scorecard.py
---require-stable`. It intentionally fails until the current score threshold *and* every mandatory
-hosted and deployment gate has evidence recorded in the scorecard; a locally valid wheel is not a
-release authorization.
-
 `check-package.py` validates the built wheel and source archive before release artifacts are
 attested. It checks safe paths and regular archive members, matching project/version filenames,
 importable package files, the PEP 561 typing marker, license inclusion, and the metadata that
@@ -99,4 +92,5 @@ surface immediately. Install it in the workspace with `python -m pip install -e 
 
 See [operations](operations.md) for hosting and observability, [documentation conventions](documentation.md)
 for source and Markdown standards, [public API stability](api-stability.md) for compatibility and
-deprecation policy, and [completion criteria](completion.md) for release gates.
+deprecation policy, and the [release readiness guide](release-readiness.md) for stable-release
+evidence.

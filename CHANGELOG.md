@@ -4,10 +4,6 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
-### Removed
-
-- Remove the private working-tree handoff notes and their scorecard-checker dependency.
-
 ### Added
 
 - Export `CompositionSnapshot`, `ProviderDescription`, and `inspect_composition` from
@@ -167,14 +163,7 @@ All notable changes to this project are documented in this file.
   preserving atomicity when caller-value copying fails during commit.
 - The CLI now preflights both Gunicorn and `uvicorn_worker` before spawning production hosting,
   returning the documented server-extra guidance instead of an opaque child-process import error.
-- Release progress now uses a documented weighted evidence scorecard with mandatory hosted and
-  deployment gates, preventing unverified release evidence from being reported as complete.
-- The fixed scorecard is now machine-validated through `scripts/check-scorecard.py`, with regression
-  coverage for its denominator, category weights, earned points, and mandatory gate states.
-- Release workflow policy now requires scorecard validation, CycloneDX SBOM generation, build
-  provenance, OIDC/attestation permissions, and artifact upload alongside signing and checksums.
-- Scorecard validation now checks the published completion and handoff summaries against the
-  canonical TOML evidence, preventing human-readable progress reports from drifting.
+- Replace dated release progress reports with a concise public guide to stable-release evidence.
 - Unsupported ASGI scope types now produce a constant bounded diagnostic instead of interpolating
   untrusted host scope text into runtime errors.
 - Cookie attribute values now reject semicolons before `Set-Cookie` rendering, preventing callers

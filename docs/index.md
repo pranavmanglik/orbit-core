@@ -33,7 +33,7 @@ behavior that must be supplied and validated by plugins.
 - [Public API stability](development/api-stability.md)
 - [Repository governance](development/repository-governance.md)
 - [Project governance](../GOVERNANCE.md)
-- [Core release gate](development/completion.md)
+- [Core release gate](development/release-readiness.md)
 - [API reference guide](reference.md)
 - [Public roadmap](../ROADMAP.md)
 

@@ -61,15 +61,9 @@ covers the installed
 build/test environment, not just runtime dependencies. Hosted execution and attestation
 availability depend on repository settings.
 
-The fixed scorecard is also a release decision gate. Run
-`uv run --no-sync python scripts/check-scorecard.py --require-stable` only when the hosted CI,
-deployment, and provenance evidence for the proposed release is current. A successful local
-artifact-integrity check must not be presented as permission to publish while that command fails.
-
-The repository URL is https://github.com/orbit-projects/orbit-core. The current CODEOWNERS
-team entry still requires confirmation that the team exists and has write access.
-Branch protection, review policy, vulnerability reporting, secret scanning and actual
-OpenSSF results must be verified on GitHub. Local workflow files do not establish a badge.
+At release time, maintainers confirm that CODEOWNERS, branch protection, review policy,
+vulnerability reporting, secret scanning, and OpenSSF status match the governance policy.
+Workflow definitions alone do not establish hosted results or repository settings.
 
 Before deployment, exercise the actual ASGI host and proxy under representative concurrency,
 large bodies, slow clients, dependency outages, cancelled requests and worker termination.
