@@ -85,6 +85,7 @@ not yet published releases or stable APIs:
 | `orbit-auth-jwt` | PyJWT implementation of Core's `TokenVerifier` contract. |
 | `orbit-auth-oauth2` | OAuth 2.0 authorization-code flow with PKCE and optional OIDC claim binding. |
 | `orbit-auth-rbac` | Exact role-to-permission evaluation over Orbit Auth principals. |
+| `orbit-auth` | Provider-neutral authentication and authorization capability used by the separate Auth adapters. |
 | `orbit-security` | Optional provider-neutral security-policy package. Its current implementation is request-level rate-limit middleware using Core's ASGI and local limiter contracts; new optional policies belong here when they do not require a vendor adapter. It does not duplicate Core's Basic Auth baseline. |
 | `orbit-testing` | Optional in-process ASGI client and response assertions for Core applications and plugin tests. |
 | `orbit-metrics` | Provider-neutral exporter contract over Core metric snapshots. |
