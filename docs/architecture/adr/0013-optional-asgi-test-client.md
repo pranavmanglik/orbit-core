@@ -27,13 +27,10 @@ orbit.
   compatibility shim from orbit.testing.
 - The Core ASGI public API gains typed protocol aliases and a validated header type used at the
   framework boundary.
-- This is a pre-release public import relocation. CI checks out orbit-projects/orbit-testing
-  alongside Core so the local workspace dependency resolves; hosted validation requires that
-  sibling repository to exist and be readable.
 
 ## Evidence
 
-- orbit-testing/tests/test_client_contract.py
+- Orbit Testing client contract coverage
 - Core public API and packaging-boundary tests
 - docs/runtime/asgi.md
 - docs/development/README.md
