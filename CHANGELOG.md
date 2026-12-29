@@ -7,6 +7,7 @@ All notable changes to this project are documented in this file.
 ### Documentation
 
 - Replace local sibling-workspace inventories with stable package-boundary descriptions.
+- Remove the packaging test's requirement to publish an internal optional-package catalog.
 
 ### Added
 

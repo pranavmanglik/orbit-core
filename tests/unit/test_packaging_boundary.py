@@ -170,17 +170,6 @@ def test_host_extras_keep_development_and_production_dependencies_distinct() -> 
     assert production == {"gunicorn", "uvicorn", "uvicorn-worker"}
 
 
-def test_requested_orbit_catalog_is_documented_with_current_boundary_status() -> None:
-    """Every requested optional distribution has an explicit current ownership entry."""
-    ownership = (_ROOT / "docs" / "architecture" / "core-and-plugin-ownership.md").read_text(
-        encoding="utf-8"
-    )
-    status_rows = [line for line in ownership.splitlines() if line.startswith("|")]
-    documented = {name for row in status_rows for name in re.findall(r"`(orbit-[a-z0-9-]+)`", row)}
-    missing = sorted(_OPTIONAL_ORBIT_PACKAGES - documented)
-    assert not missing, f"Requested Orbit packages are missing ownership status: {missing}"
-
-
 def test_built_core_wheel_contains_only_the_core_python_package(tmp_path: Path) -> None:
     """The artifact installed by users must not bundle sibling package implementations."""
     with (_ROOT / "pyproject.toml").open("rb") as manifest_file:
