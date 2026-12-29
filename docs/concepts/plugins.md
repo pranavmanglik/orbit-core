@@ -23,7 +23,7 @@ capability package depends on its declared contracts rather than Core discoverin
 These packages are separately installed, and an application can omit any capability it does not
 use.
 
-The current local database workspaces demonstrate the approved three-layer arrangement:
+An application can use the layered SQL arrangement shown below:
 
 ```text
 Application code
@@ -38,8 +38,8 @@ Application code
 Core's `SQLDatabase` contract (including Core's SQLite baseline) and owns explicit SQL adapter
 selection. `orbit-sql-postgres` owns asyncpg and PostgreSQL pool lifecycle while returning a
 Core-compatible SQL resource. Applications select trusted adapters explicitly; no registry scans
-or imports arbitrary installed providers. These are pre-alpha local workspaces, not published
-releases or stable APIs.
+or imports arbitrary installed providers. Consult each package's documentation for its release
+status and compatibility guarantees.
 
 None of those separately installed optional packages is built into the Core distribution. The intentional
 exceptions live in Core itself: provider-neutral contracts and orchestration primitives, the

@@ -3,8 +3,8 @@
 Orbit Core's first-class Admin foundation is an opt-in, authenticated HTML overview and a set of
 typed inspection and operational endpoints backed by the same application, service, plugin, health,
 and diagnostic state as the runtime and CLI. It is not a general business-data CRUD or analytics
-dashboard. The broader `orbit-admin` dashboard framework in the ecosystem plan is an optional
-package and is not implemented in this repository or the current local sibling workspaces.
+dashboard. The broader `orbit-admin` dashboard framework is a separate optional package and is not
+implemented by this repository.
 
 Enable `ApplicationConfig(admin_enabled=True)` and supply an `Authenticator` to the runtime.
 All inspection requires `orbit.admin.read`. An absent identity produces 401; insufficient
