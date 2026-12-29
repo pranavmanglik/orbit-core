@@ -7,11 +7,10 @@ Orbit Core changes are changes to a public orchestration contract. Identify the 
 before editing (application, container, plugin, adapter, ASGI, or observability), document lifecycle
 and failure semantics, and keep provider SDKs in plugin packages.
 
-The Core development dependency group resolves the separate `orbit-testing` package from
-`../orbit-testing`. Check out that repository beside Core before syncing; it is a development-only
-dependency and is not installed for applications using the Core wheel. Managed hosting tests also
-launch the `orbit` command, owned by `orbit-cli`. CI checks out that sibling package and installs it
-into the Core development environment for those tests.
+The Core development dependency group uses the separate `orbit-testing` package. Managed hosting
+tests also require the `orbit` command from `orbit-cli`. Make these development packages available
+to the environment before syncing. They are not runtime dependencies and are not included in the
+Core wheel.
 
 Install the locked development environment and run the same checks as CI. It includes the
 production `server` extra so the opt-in Gunicorn/Uvicorn worker tests can run. For ordinary local
@@ -20,7 +19,6 @@ Uvicorn.
 
 ```bash
 uv sync --frozen --extra dev --extra server
-uv run --no-sync python -m pip install -e ../orbit-cli
 uv lock --check
 uv run --no-sync ruff check src tests scripts examples
 uv run --no-sync ruff format --check src tests scripts examples
@@ -83,12 +81,12 @@ Every behavior change should include a focused regression test for cancellation,
 startup, resource cleanup, concurrency, or redaction when those guarantees are affected. Run the
 real hosting test when changing worker, signal, or reload behavior.
 
-Install the separate `orbit-testing` workspace for in-process ASGI tests, then use
+Install the `orbit-testing` development package for in-process ASGI tests, then use
 `orbit_testing.TestClient` as an async context manager around a freshly composed application. It
 owns real startup/shutdown messages, validates response framing, preserves repeated request
 headers, applies Core's public request/header/path/query limits, and translates encoded paths as an
 ASGI host would. Each client is single-use. `lifespan_timeout` bounds protocol waits; failures
-surface immediately. Install it in the workspace with `python -m pip install -e ../orbit-testing`.
+surface immediately. Install it from the package source configured for development.
 
 See [operations](operations.md) for hosting and observability, [documentation conventions](documentation.md)
 for source and Markdown standards, [public API stability](api-stability.md) for compatibility and
