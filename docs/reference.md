@@ -62,8 +62,7 @@ For a type or callable, read in this order:
 4. the relevant ADR when lifecycle, hosting, security, or dependency direction is involved;
 5. tests that exercise the public contract.
 
-The repository's documentation check validates Core and checked-out sibling Orbit package module
-docstrings, public class/function/method docstrings, Markdown structure, local links, and stale-work
-markers in comments. It does not replace human review: docstrings must explain why a boundary
-exists when the type signature alone cannot make ownership, cancellation, redaction, or concurrency
+The repository's documentation check validates module and public API docstrings, Markdown
+structure, local links, and stale-work markers in comments. It does not replace human review:
+docstrings must explain why a boundary exists when the type signature alone cannot make ownership, cancellation, redaction, or concurrency
 behavior clear.

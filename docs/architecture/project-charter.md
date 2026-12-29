@@ -65,8 +65,8 @@ Orbit application
 The Web runtime serves application routes and lifecycle-owned health endpoints. Core's Admin
 foundation provides a protected HTML overview and, where authorized, inspection and operational
 endpoints over the same application, service, plugin, configuration, health, event, and diagnostic
-state. It is not the planned general CRUD and analytics dashboard (`orbit-admin`), which remains a
-separate, unimplemented optional package. The `orbit-cli` distribution owns the installed `orbit`
+state. The separate `orbit-admin` package extends this foundation with an authenticated dashboard and
+explicitly configured resource operations. The `orbit-cli` distribution owns the installed `orbit`
 command and delegates to Core's command operations and models for local composition, validation,
 hosting, inspection, and operations. Core does not publish a competing console script. None of these
 surfaces should maintain a parallel application model.
@@ -131,9 +131,9 @@ that API. The initial ecosystem priorities are:
 | 3 — cloud integrations | AWS, GCP, Azure, Cloudflare |
 | 4 — developer ecosystem | Git, GitHub, CI/CD, registries, Grafana, Loki, Jaeger, Tempo, Alertmanager |
 
-The planned `orbit-admin` package would extend Core's existing administrative foundations with a
-general dashboard/CRUD and analytics experience. It is not present in the current workspace; the
-Core Admin API and overview remain usable without that optional package.
+The separate `orbit-admin` package extends Core's administrative foundations with a dashboard and
+explicitly configured resource operations. Core's Admin API and overview remain usable without that
+optional package.
 
 These tiers describe ecosystem priority and maturity goals, not dependencies of Core and not a
 restriction on community extensions. Plugins own provider SDKs, credentials, migrations, network

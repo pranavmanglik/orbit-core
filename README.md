@@ -11,8 +11,7 @@ and reusable operator command operations. The separate `orbit-cli` distribution 
 console executable and terminal experience; `orbit-kit` installs it as part of the default developer
 setup. Core's opt-in Admin surface is a protected HTML
 overview plus typed inspection and operational endpoints; it is not a general business-data CRUD or
-analytics dashboard. That richer `orbit-admin` capability is planned as a separately installed
-package and is not implemented in the current workspaces. Orbit owns a small provider-neutral ASGI
+analytics dashboard. The separate `orbit-admin` package extends those foundations with an authenticated dashboard, allowlisted resource operations, and configurable audit integrations. Orbit owns a small provider-neutral ASGI
 and routing boundary. Development uses Uvicorn directly; production uses Gunicorn with the Uvicorn worker.
 The [native ASGI decision](docs/architecture/adr/0005-native-asgi-boundary.md) records why Core
 owns this boundary rather than depending on another web framework.
@@ -30,10 +29,9 @@ changing application lifecycle or business code.
 
 ## Development
 
-Python 3.11–3.14 is supported by the configured CI matrix. Core tests use the separately maintained
-`orbit-testing` package. Check out that repository as a sibling at `../orbit-testing` before syncing
-the development environment; the locked dev dependency resolves from that local path. It is not a
-runtime dependency of `orbit-core`.
+Python 3.11–3.14 is supported by the configured CI matrix. Core tests use the separate
+`orbit-testing` development package. Make that package available to the development environment
+before syncing; it is not a runtime dependency of `orbit-core`.
 
 Then create the environment from the committed lockfile:
 
@@ -116,11 +114,11 @@ and the [governance policy](GOVERNANCE.md). The [maintainer directory](MAINTAINE
 release and Core-contract responsibility. Report vulnerabilities privately under
 [SECURITY.md](SECURITY.md).
 
-## Release status
+## Verification scope
 
-The package remains pre-release (`0.1.0a1`). Local behavioral tests and static checks establish
-specific guarantees; hosted CI, security scans and deployment-specific load testing are separate
-release evidence. [Production operations](docs/development/operations.md) describes those boundaries.
+Source-level behavior and hosted CI are separate from security scans and deployment-specific load
+testing. Provider behavior and production guarantees depend on the selected plugins and deployment
+evidence. [Production operations](docs/development/operations.md) describes those boundaries.
 
 Source: [orbit-projects/orbit-core](https://github.com/orbit-projects/orbit-core).
 Licensed under Apache-2.0; maintained Python files carry the full license notice.
