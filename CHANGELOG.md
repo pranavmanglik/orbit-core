@@ -8,6 +8,7 @@ All notable changes to this project are documented in this file.
 
 - Align Core README and charter statements with the separate Admin package that exists in the ecosystem.
 - Remove local sibling-checkout paths and workspace-specific setup wording from public development guides.
+- Remove local workspace status and source-tree references from public architecture and roadmap docs.
 
 - Replace local sibling-workspace inventories with stable package-boundary descriptions.
 - Remove the packaging test's requirement to publish an internal optional-package catalog.

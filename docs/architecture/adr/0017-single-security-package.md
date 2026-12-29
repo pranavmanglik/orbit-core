@@ -49,7 +49,7 @@ boundary recorded in ADR 0015.
 
 ## Evidence
 
-- Core baseline: `src/orbit/security/`
-- Optional policy package: `../orbit-security/src/orbit_security/`
+- Core baseline: Core's public authentication and route-authorization contracts
+- Optional policy package: `orbit-security`
 - [Core and plugin ownership](../core-and-plugin-ownership.md)
 - [Security model](../../security/overview.md)
