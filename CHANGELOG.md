@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Documentation
+
+- Replace local sibling-workspace inventories with stable package-boundary descriptions.
+
 ### Added
 
 - Export `CompositionSnapshot`, `ProviderDescription`, and `inspect_composition` from

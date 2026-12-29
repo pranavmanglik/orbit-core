@@ -95,15 +95,11 @@ admin views during composition. Core validates plugin identity, API compatibilit
 capabilities, enablement, and cleanup before the application enters its serving phase. See the
 [plugin contract](docs/concepts/plugins.md) before implementing an integration.
 
-`orbit-core` does not bundle optional packages. Current local workspaces include `orbit-data`,
-`orbit-cache`, `orbit-redis`, `orbit-sql`, `orbit-sql-postgres`, `orbit-auth`, `orbit-auth-jwt`,
-`orbit-auth-oauth2`, `orbit-auth-rbac`, `orbit-security`,
-`orbit-testing`, `orbit-metrics`, `orbit-prometheus`, `orbit-resilience`, `orbit-logging`,
-`orbit-devtools`, `orbit-gateway`, `orbit-kafka`, `orbit-migrations`, `orbit-mongo`,
-`orbit-nats`, `orbit-rabbitmq`, and `orbit-vector`. They are installed separately and remain
-pre-alpha; this is not a claim that the wider plugin catalog is implemented. See
-[Core and plugin ownership](docs/architecture/core-and-plugin-ownership.md)
-for the explicit Core exceptions and package status.
+`orbit-core` does not bundle optional packages. Applications install only the capability and
+provider packages they use. Each package documents its supported API and maturity independently;
+presence in the wider Orbit ecosystem does not imply that every catalog capability is implemented.
+See [Core and plugin ownership](docs/architecture/core-and-plugin-ownership.md) for the
+explicit Core exceptions and package status.
 
 See [architecture](docs/architecture/overview.md), [dependency injection](docs/concepts/dependency-injection.md),
 [lifecycle](docs/concepts/lifecycle.md), [HTTP operation](docs/runtime/asgi.md),
