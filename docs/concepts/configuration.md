@@ -93,8 +93,9 @@ Core never implicitly reads the global process environment; pass `os.environ` ex
 Resolved secret values carry timezone-aware resolution timestamps, printable version metadata, and
 never serialize the secret material itself.
 References are safe to retain in snapshots, resolved values expose an explicit `reveal()` method,
-and serialization returns version metadata only. Reference authorities reject credentials, empty
-ports, backslashes, and interface-scoped IPv6 zone identifiers before adapters receive them.
+and serialization returns version metadata only. Reference URIs reject credentials, query and
+fragment components, empty ports, backslashes, and interface-scoped IPv6 zone identifiers before
+adapters receive them.
 Secret-manager integrations and live distributed
 configuration remain adapter responsibilities.
 Changes to `ApplicationConfig` require composing a new application.

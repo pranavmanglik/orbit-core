@@ -88,6 +88,8 @@ All notable changes to this project are documented in this file.
 
 ### Fixed
 
+- Secret references now reject query and fragment components that could carry credentials into
+  configuration snapshots.
 - The frozen development lock now includes the `orbit-testing[test]` test extra and current
   security-fixed `certifi`, `filelock`, and `msgpack` versions, keeping `uv lock --check` and the
   development dependency audit aligned with the declared test stack.
