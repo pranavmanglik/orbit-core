@@ -62,12 +62,17 @@ class SecretReference(BaseModel):
             not hostname
             or parsed.username is not None
             or parsed.password is not None
+            or "?" in self.uri
+            or "#" in self.uri
             or "\\" in self.uri
             or parsed.netloc.endswith(":")
             or "%" in hostname
             or (port is not None and not 0 <= port <= 65_535)
         ):
-            raise ValueError("Secret references must not contain credentials and need a host.")
+            raise ValueError(
+                "Secret references must not contain credentials or query/fragment data "
+                "and need a host."
+            )
 
 
 class SecretValue(BaseModel):

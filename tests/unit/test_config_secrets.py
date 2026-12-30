@@ -23,6 +23,10 @@ def test_secret_reference_rejects_embedded_credentials() -> None:
     assert SecretReference(uri="vault://secrets/api", version="7").uri == "vault://secrets/api"
     with pytest.raises(ValueError, match="credentials"):
         SecretReference(uri="vault://user:password@secrets/api")
+    with pytest.raises(ValueError, match="query/fragment"):
+        SecretReference(uri="vault://secrets/api?token=private")
+    with pytest.raises(ValueError, match="query/fragment"):
+        SecretReference(uri="vault://secrets/api#private")
     with pytest.raises(ValueError, match="host"):
         SecretReference(uri="vault://:443/secrets/api")
     with pytest.raises(ValueError, match="valid host and port"):
