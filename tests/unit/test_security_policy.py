@@ -74,9 +74,11 @@ def test_policy_engine_bounds_policy_cardinality(monkeypatch) -> None:
     engine.register("first", lambda current, resource: False, replace=True)
 
 
-def test_identity_subject_rejects_control_characters() -> None:
-    with pytest.raises(ValueError, match="control"):
+def test_identity_subject_rejects_nonprintable_characters() -> None:
+    with pytest.raises(ValueError, match="printable"):
         Identity(subject="user\n1", provider="test")
+    with pytest.raises(ValueError, match="printable"):
+        Identity(subject="user\ud800", provider="test")
 
 
 @pytest.mark.asyncio

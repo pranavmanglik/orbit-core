@@ -46,9 +46,9 @@ class Token(BaseModel):
     @field_validator("token_id", "subject")
     @classmethod
     def validate_identifier_text(cls, value: str) -> str:
-        """Reject control characters before verified identity data reaches diagnostics."""
-        if any(ord(character) < 32 or ord(character) == 127 for character in value):
-            raise ValueError("Token identifiers and subjects cannot contain control characters.")
+        """Reject nonprintable text before verified identity data reaches diagnostics."""
+        if not value.isprintable():
+            raise ValueError("Token identifiers and subjects must contain printable characters.")
         return value
 
     @field_validator("token_type")
@@ -133,7 +133,7 @@ class TokenRevocationStore:
         if (
             not isinstance(token_id, str)
             or not 1 <= len(token_id) <= 255
-            or any(ord(character) < 32 or ord(character) == 127 for character in token_id)
+            or not token_id.isprintable()
         ):
             raise ValueError("Token IDs must be nonempty and at most 255 characters.")
         current = datetime.now(UTC) if now is None else now

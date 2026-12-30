@@ -53,7 +53,7 @@ rotation, refresh tokens, sessions, and provider-specific claims belong in separ
 security integrations.
 Core's token models contain verified lifecycle metadata and intentionally do not retain the original
 credential string. Token identifiers, subjects, and policy issuer/audience/scope values reject
-control characters before they can enter audit, logging, or trust decisions.
+nonprintable characters before they can enter audit, logging, or trust decisions.
 Verified claim mappings are bounded by key shape and cardinality, then detached
 and recursively frozen so provider-owned mutable data cannot change an identity
 or token after verification. When a policy checks audience, the token's audience claim is also
@@ -100,7 +100,7 @@ role/scope collection is capped at 1,024 entries across principals, tokens, rout
 requests, and authorization policies, preventing one security surface from accepting an
 unbounded identity payload. Verified token
 and identity subjects, providers, and token types are strict printable strings, so numeric or
-boolean values and control characters cannot be silently converted into security metadata.
+boolean values and nonprintable characters cannot be silently converted into security metadata.
 Core's bounded in-process rate limiter protects the built-in Admin Panel; it is not a distributed
 quota service. General request-level HTTP rate limiting is optional middleware in
 `orbit-security`, built on Core's rate-limiter and ASGI contracts. Separate workers maintain

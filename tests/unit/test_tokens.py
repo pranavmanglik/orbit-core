@@ -128,8 +128,9 @@ def test_token_boundaries_reject_tzinfo_without_a_usable_offset() -> None:
 
 
 @pytest.mark.parametrize("field", ["token_id", "subject"])
-def test_token_identifiers_reject_control_characters(field: str) -> None:
-    values = {"token_id": "token\n1", "subject": "user\x7f"}
+@pytest.mark.parametrize("value", ["token\n1", "user\x7f", "user\x85", "user\ud800"])
+def test_token_identifiers_reject_nonprintable_characters(field: str, value: str) -> None:
+    values = {"token_id": value, "subject": value}
     kwargs = {
         "token_id": "token-1",
         "subject": "user-1",
@@ -137,7 +138,7 @@ def test_token_identifiers_reject_control_characters(field: str) -> None:
         "expires_at": datetime.now(UTC) + timedelta(minutes=1),
     }
     kwargs[field] = values[field]
-    with pytest.raises(ValueError, match="control"):
+    with pytest.raises(ValueError, match="printable"):
         Token(**kwargs)  # type: ignore[arg-type]
 
 
@@ -155,6 +156,8 @@ def test_token_comparisons_reject_naive_clock_values():
         TokenRevocationStore().is_revoked("x" * 256)
     with pytest.raises(ValueError, match="Token IDs"):
         TokenRevocationStore().is_revoked("token\n1")
+    with pytest.raises(ValueError, match="Token IDs"):
+        TokenRevocationStore().is_revoked("token\ud800")
 
 
 def test_revocation_store_expires_entries_and_rejects_capacity():

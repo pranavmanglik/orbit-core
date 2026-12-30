@@ -34,7 +34,7 @@ def _validate_structured_key(key: object) -> str:
     if (
         not isinstance(key, str)
         or not 1 <= len(key) <= 255
-        or any(ord(character) < 32 or ord(character) == 127 for character in key)
+        or not key.isprintable()
     ):
         raise ValueError(
             "Structured mapping keys must be nonempty strings of at most 255 printable characters."
@@ -229,7 +229,7 @@ def validate_mapping(
         if (
             not isinstance(key, str)
             or not 1 <= len(key) <= max_key_length
-            or any(ord(character) < 32 or ord(character) == 127 for character in key)
+            or not key.isprintable()
         ):
             raise ValueError(
                 f"{name} keys must be nonempty strings of at most "

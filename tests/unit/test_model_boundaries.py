@@ -155,7 +155,9 @@ def test_structured_models_reject_cyclic_or_excessively_nested_values() -> None:
         HealthReport(details={"nested": nested})
 
 
-@pytest.mark.parametrize("key", [b"bytes-key", "control\nkey", "x" * 256])
+@pytest.mark.parametrize(
+    "key", [b"bytes-key", "control\nkey", "bad\x85key", "bad\ud800key", "x" * 256]
+)
 def test_structured_models_reject_unsafe_nested_mapping_keys(key: object) -> None:
     """Nested mapping keys cannot bypass JSON-safe Core metadata contracts."""
     with pytest.raises(ValueError, match="Structured mapping keys"):

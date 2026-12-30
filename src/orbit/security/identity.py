@@ -33,9 +33,9 @@ class Identity(BaseModel):
     @field_validator("subject")
     @classmethod
     def validate_subject_text(cls, value: str) -> str:
-        """Reject control characters before a provider subject reaches audit records."""
-        if any(ord(character) < 32 or ord(character) == 127 for character in value):
-            raise ValueError("Identity subjects cannot contain control characters.")
+        """Reject nonprintable text before a provider subject reaches audit records."""
+        if not value.isprintable():
+            raise ValueError("Identity subjects must contain printable characters.")
         return value
 
     @field_validator("provider")

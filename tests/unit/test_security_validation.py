@@ -142,6 +142,8 @@ def test_jwks_snapshot_rejects_invalid_time_windows_and_duplicate_keys() -> None
         JsonWebKeySet(fetched_at=now, expires_at=now + timedelta(minutes=1)).usable("")
     with pytest.raises(ValueError, match="key IDs"):
         JsonWebKeySet(fetched_at=now, expires_at=now + timedelta(minutes=1)).usable("key\n1")
+    with pytest.raises(ValueError, match="key IDs"):
+        JsonWebKeySet(fetched_at=now, expires_at=now + timedelta(minutes=1)).usable("key\ud800")
 
 
 def test_security_time_boundaries_reject_tzinfo_without_an_offset() -> None:
@@ -164,8 +166,10 @@ def test_jwk_provider_extras_are_frozen_and_metadata_is_safe() -> None:
     key = JsonWebKey(kid="key-1", kty="RSA", provider_data={"uses": ["verify"]})
     with pytest.raises(TypeError, match="immutable"):
         key.model_extra["provider_data"]["uses"] = ["sign"]
-    with pytest.raises(ValueError, match="control"):
+    with pytest.raises(ValueError, match="printable"):
         JsonWebKey(kid="bad\nkey", kty="RSA")
+    with pytest.raises(ValueError, match="printable"):
+        JsonWebKey(kid="bad\ud800key", kty="RSA")
     with pytest.raises(ValueError, match="metadata"):
         JsonWebKey(kid="key-1", kty="RSA", **{"bad\nfield": True})
     with pytest.raises(ValueError, match="metadata"):
