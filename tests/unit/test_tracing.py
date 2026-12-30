@@ -181,7 +181,9 @@ def test_tracer_rejects_non_string_names(name: object) -> None:
 
 
 @pytest.mark.parametrize("binder", [bind_correlation_id, bind_trace_id, bind_span_id])
-@pytest.mark.parametrize("value", [None, "", "x" * 256, "bad\nvalue", 42])
+@pytest.mark.parametrize(
+    "value", [None, "", "x" * 256, "bad\nvalue", "bad\x85value", "bad\ud800value", 42]
+)
 def test_context_binders_reject_invalid_identifiers(binder, value: object) -> None:
     """Task-local diagnostic context cannot retain malformed operator-facing IDs."""
     if value is None:

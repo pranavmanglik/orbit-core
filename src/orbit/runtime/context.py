@@ -34,7 +34,7 @@ def _validate_optional_context_id(value: str | None, label: str) -> str | None:
     if value is not None and (
         not isinstance(value, str)
         or not 1 <= len(value) <= 255
-        or any(ord(character) < 32 or ord(character) == 127 for character in value)
+        or not value.isprintable()
     ):
         raise ValueError(f"{label} must be a bounded printable string when provided.")
     return value

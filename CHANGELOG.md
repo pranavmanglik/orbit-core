@@ -7,8 +7,8 @@ All notable changes to this project are documented in this file.
 ### Security
 
 - Suppress provider verifier exception details when bearer authentication fails.
-- Token and identity subjects, token IDs, JWKS metadata, and structured mapping keys now reject
-  nonprintable Unicode characters, including surrogate code points, at their validation boundaries.
+- Token and identity subjects, token IDs, task-local context IDs, JWKS metadata, and structured
+  mapping keys now reject nonprintable Unicode characters at their validation boundaries.
 - Log administrative extension inspection failures by safe exception type without retaining raw
   exception details.
 - Keep provider health-check exception messages out of logs and health responses.
