@@ -32,14 +32,10 @@ select the exact check names GitHub reports. At minimum, the matrix should cover
 have produced reliable pull-request results; scheduled-only evidence is not enough for a merge
 gate.
 
-As of 2026-09-28, the public repository reports an active `main-protection` ruleset targeting the
-default branch. It requires one approving review, code-owner review, linear history, CodeQL
-scanning, code-quality errors, and 80% coverage, but its `required_status_checks` list is empty.
-The public `main` commit `aaf49f27ad34eed130ebdcf13e5bec624fecfb5d` has successful CI, CodeQL, and
-OpenSSF Scorecard runs. After the current Core changes are pushed, a maintainer must open a
-successful pull request and add the exact matrix check names reported by GitHub (currently expected
-to be `quality (3.11)`, `quality (3.12)`, `quality (3.13)`, and `quality (3.14)`). This is a
-repository-settings action, not something the local workflow files can enforce by themselves.
+After changing repository rules, verify the active ruleset and required checks in the hosting
+platform. Select exact check names from a successful pull request; workflow files alone cannot
+establish that branch protection requires them. Keep settings evidence in a dated maintainer or
+release record rather than this durable policy guide.
 
 ## Required repository workflows
 

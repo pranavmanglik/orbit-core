@@ -16,8 +16,8 @@ Move TestClient and TestResponse to the separately installable orbit-testing dis
 as orbit_testing. Keep the harness based on Core's native ASGI pipeline; do not add a second web
 framework or network client. Promote Headers, ASGI message/callable aliases, and the path-byte bound
 to orbit.asgi so the external package can use public contracts rather than private Core modules.
-Core tests use the sibling package as a development-only dependency; the Core wheel packages only
-orbit.
+Core uses the test client only in its development and test environments; the runtime package
+does not include test utilities by default.
 
 ## Consequences
 

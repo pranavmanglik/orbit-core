@@ -6,18 +6,15 @@
 ## Context
 
 Orbit Core already provides opt-in Basic Auth, provider-neutral identity and authorization
-contracts, and a bounded local rate limiter for the built-in Admin surface. The separate
-`orbit-security` workspace currently provides optional request-level rate-limiting middleware.
+contracts, and a bounded local rate limiter for the built-in Admin surface. An optional Orbit Security package provides request-level rate-limiting middleware.
 The earlier proposal for separate Basic and Professional security variants would duplicate the
 Core baseline and split a small optional policy package without an established capability boundary.
 
 ## Decision
 
-Keep the useful built-in security baseline in Core and maintain one optional `orbit-security`
-package for additional provider-neutral security policies. Do not create separate Basic or
-Professional security distributions. The existing `orbit-security` package remains opt-in and its
-current implemented feature remains request-level rate limiting; this decision does not claim that
-it is a complete security suite.
+Keep the built-in security baseline in Core and maintain one optional Orbit Security package for
+additional provider-neutral policies. Do not create separate Basic or Professional security
+distributions. The optional policy package does not claim to be a complete security suite.
 
 Concrete identity providers and vendor-backed integrations, including JWT verification and future
 OAuth/OIDC providers, remain separate optional packages. Core security features continue to work
@@ -41,8 +38,7 @@ boundary recorded in ADR 0015.
 
 - Core retains opt-in Basic Auth and its existing provider-neutral security contracts and Admin
   protection.
-- `orbit-security` remains a single separately installable package, currently implementing
-  request-level rate limiting.
+- The optional security policy package has a bounded responsibility and is installed only when selected.
 - No separate Basic/Professional security package variants are planned.
 - JWT and future identity-provider integrations remain optional packages and are not installed
   implicitly.

@@ -8,9 +8,9 @@
 Orbit Core must be usable for ordinary local development and simple administration without forcing
 applications to install a security add-on. It already provides identity and principal models,
 authentication and authorization contracts, opt-in static-user HTTP Basic authentication, and a
-small process-local rate limiter for Core's Admin surface. The separate `orbit-security` package
-currently provides general request-level rate-limit middleware. The project also plans concrete
-JWT and OAuth/OIDC integrations in separate packages.
+small process-local rate limiter for Core's Admin surface. An optional Orbit Security package
+provides general request-level rate-limit middleware. Concrete JWT and OAuth/OIDC integrations have
+separate provider boundaries.
 
 ## Decision
 
@@ -43,9 +43,7 @@ providers and vendor integrations in separate optional packages, including the e
 
 ## Evidence
 
-- `src/orbit/security/basic.py`
-- `src/orbit/security/contracts.py`
-- `orbit-security` sibling workspace: `src/orbit_security/ratelimit.py`
-- `orbit-jwt` sibling workspace: `src/orbit_jwt/verifier.py`
-- `docs/security/overview.md`
-- `docs/architecture/core-and-plugin-ownership.md`
+- Core's public authentication and authorization contracts
+- Optional policy and identity-provider boundaries
+- [Security model](../../security/overview.md)
+- [Core and plugin ownership](../core-and-plugin-ownership.md)
