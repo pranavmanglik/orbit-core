@@ -32,9 +32,7 @@ _span_id: ContextVar[str | None] = ContextVar("orbit_span_id", default=None)
 def _validate_optional_context_id(value: str | None, label: str) -> str | None:
     """Validate identifiers before they enter task-local logging and tracing context."""
     if value is not None and (
-        not isinstance(value, str)
-        or not 1 <= len(value) <= 255
-        or not value.isprintable()
+        not isinstance(value, str) or not 1 <= len(value) <= 255 or not value.isprintable()
     ):
         raise ValueError(f"{label} must be a bounded printable string when provided.")
     return value
