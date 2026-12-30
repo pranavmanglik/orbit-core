@@ -31,11 +31,7 @@ def _validate_structured_key(key: object) -> str:
     Applying the same key-shape rule here prevents a nested byte or control-bearing key from
     bypassing the public mapping boundary.
     """
-    if (
-        not isinstance(key, str)
-        or not 1 <= len(key) <= 255
-        or not key.isprintable()
-    ):
+    if not isinstance(key, str) or not 1 <= len(key) <= 255 or not key.isprintable():
         raise ValueError(
             "Structured mapping keys must be nonempty strings of at most 255 printable characters."
         )
@@ -226,11 +222,7 @@ def validate_mapping(
     for item_count, (key, item) in enumerate(value.items(), start=1):
         if item_count > max_entries:
             raise ValueError(f"{name} cannot contain more than {max_entries:,} entries.")
-        if (
-            not isinstance(key, str)
-            or not 1 <= len(key) <= max_key_length
-            or not key.isprintable()
-        ):
+        if not isinstance(key, str) or not 1 <= len(key) <= max_key_length or not key.isprintable():
             raise ValueError(
                 f"{name} keys must be nonempty strings of at most "
                 f"{max_key_length} printable characters."

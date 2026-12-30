@@ -74,11 +74,7 @@ class JsonWebKeySet(BaseModel):
 
     def usable(self, key_id: str, *, now: datetime | None = None) -> JsonWebKey | None:
         """Return a key by ID while the snapshot is within its freshness window."""
-        if (
-            not isinstance(key_id, str)
-            or not 1 <= len(key_id) <= 255
-            or not key_id.isprintable()
-        ):
+        if not isinstance(key_id, str) or not 1 <= len(key_id) <= 255 or not key_id.isprintable():
             raise ValueError("JWKS key IDs must be nonempty strings of at most 255 characters.")
         current = datetime.now(UTC) if now is None else now
         if datetime_utc_microseconds(current) >= datetime_utc_microseconds(self.expires_at):
