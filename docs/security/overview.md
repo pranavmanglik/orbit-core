@@ -20,6 +20,8 @@ before forwarded headers affect client identity or scheme. A plugin entry point 
 discovery therefore requires an explicit allowlist and deployment-level package trust.
 Provider health-check failures are returned as a generic unhealthy result and logged by exception
 type only; exception messages may contain credentials or other provider data.
+Event-store cleanup errors follow the same rule: Core preserves the exception for the caller but
+logs only its safe type because adapter error text may contain provider details.
 
 ## Authentication
 

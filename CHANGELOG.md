@@ -9,6 +9,7 @@ All notable changes to this project are documented in this file.
 - Log administrative extension inspection failures by safe exception type without retaining raw
   exception details.
 - Keep provider health-check exception messages out of logs and health responses.
+- Log event-store cleanup failures by safe exception type without retaining provider error text.
 
 ### Documentation
 

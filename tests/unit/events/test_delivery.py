@@ -134,6 +134,29 @@ async def test_async_close_closes_store_once_under_concurrency():
     assert store.closes == 1
 
 
+async def test_async_close_logs_store_failure_without_provider_error_text(caplog):
+    class Store:
+        async def append(self, event):
+            return 1
+
+        async def read(self, *, after=0, event_name=None, limit=100):
+            return ()
+
+        async def prune_before(self, sequence):
+            return 0
+
+        async def close(self):
+            raise ValueError("private provider detail")
+
+    bus = EventBus(store=Store())
+    with pytest.raises(ValueError, match="private provider detail"):
+        await bus.aclose()
+    await asyncio.sleep(0)
+
+    assert "private provider detail" not in caplog.text
+    assert any(getattr(record, "error_type", None) == "ValueError" for record in caplog.records)
+
+
 async def test_async_close_waits_for_inflight_persisted_publish():
     started = asyncio.Event()
     release = asyncio.Event()

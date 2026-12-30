@@ -27,7 +27,7 @@ from enum import StrEnum
 from typing import Any, TypeVar
 from uuid import UUID
 
-from orbit._limits import _MAX_CORE_CAPACITY, is_finite_number
+from orbit._limits import _MAX_CORE_CAPACITY, is_finite_number, safe_exception_type_name
 from orbit.events.models import Event
 from orbit.events.store import EventStore, StoredEvent
 from orbit.types import EventId, SubscriptionId, new_subscription_id
@@ -547,8 +547,11 @@ class EventBus:
         if self._store is not None and not self._store_closed:
             try:
                 await self._close_store()
-            except Exception:
-                _LOG.exception("Event store close failed after deferred shutdown")
+            except Exception as exc:
+                _LOG.error(
+                    "Event store close failed after deferred shutdown",
+                    extra={"error_type": safe_exception_type_name(exc)},
+                )
 
     async def _close_store(self) -> None:
         """Attempt store cleanup within the bus deadline without cancelling the store task."""
@@ -577,8 +580,10 @@ class EventBus:
             task.result()
         except asyncio.CancelledError:
             return
-        except Exception:
-            _LOG.exception("Event store close failed")
+        except Exception as exc:
+            _LOG.error(
+                "Event store close failed", extra={"error_type": safe_exception_type_name(exc)}
+            )
         else:
             self._store_closed = True
 
