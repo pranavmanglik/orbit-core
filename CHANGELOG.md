@@ -18,6 +18,8 @@ All notable changes to this project are documented in this file.
 - Remove local workspace status and source-tree references from public architecture and roadmap docs.
 
 - Replace local sibling-workspace inventories with stable package-boundary descriptions.
+- Remove historical repository-settings snapshots and implementation paths from architecture and
+  development guides.
 - Remove the packaging test's requirement to publish an internal optional-package catalog.
 
 ### Added

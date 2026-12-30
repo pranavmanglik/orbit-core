@@ -69,10 +69,9 @@ dependency inventory. That repository-owned check verifies that every direct rel
 covered exactly once, rejects unsafe paths, symlinked metadata, and duplicate entries, validates
 digests and required distribution archives, and checks the SBOM shape before hosted signing runs.
 
-The authoritative package version is `src/orbit/_version.py`; Hatchling reads that declaration for
-distribution metadata, and the package checker compares built artifacts against the same source.
-Do not update a second version field in `pyproject.toml` because the project intentionally uses a
-single version source.
+The package uses one canonical version declaration for distribution metadata and release checks.
+Keep release metadata synchronized through that declaration; do not introduce a second version
+source.
 
 Concurrency regressions use synchronization events to establish races and bounded test
 deadlines to detect deadlocks. Do not rely on large sleeps to make a race likely.

@@ -152,5 +152,5 @@ application.plugins.register(PostgresPlugin(config_key="database"))
 
 The concrete plugin class is intentionally outside this repository. A plugin package owns its
 configuration model and installation instructions; this example demonstrates only the stable
-composition boundary. Optional integrations are separate workspace packages; only the packages
+composition boundary. Optional integrations are separate packages; only the packages
 listed in the ownership map have implementations today.
