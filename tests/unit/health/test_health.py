@@ -52,7 +52,7 @@ class _MisreportingChecks(Mapping[str, object]):
         ("healthy", "healthy"),
     ],
 )
-async def test_reports_fail_closed(kind, expected):
+async def test_reports_fail_closed(kind, expected, caplog):
     class Check:
         async def health(self):
             if kind == "failure":
@@ -64,6 +64,7 @@ async def test_reports_fail_closed(kind, expected):
     report = await HealthService().check({"check": Check()}, timeout=0.01)
     assert report.status.value == expected
     assert "private" not in report.model_dump_json()
+    assert "private" not in caplog.text
 
 
 async def test_health_timeout_detaches_cancellation_resistant_check_without_blocking() -> None:

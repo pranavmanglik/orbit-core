@@ -18,6 +18,8 @@ Treat every request header, path, cookie, query value, body, forwarded address, 
 admin transport as untrusted until validated. Trusted proxy networks must be configured explicitly
 before forwarded headers affect client identity or scheme. A plugin entry point is executable code;
 discovery therefore requires an explicit allowlist and deployment-level package trust.
+Provider health-check failures are returned as a generic unhealthy result and logged by exception
+type only; exception messages may contain credentials or other provider data.
 
 ## Authentication
 

@@ -223,8 +223,11 @@ class HealthService:
                     else:
                         self._detach(name, task)
                 raise
-            except Exception:
-                _LOG.exception("Component health check failed")
+            except Exception as exc:
+                _LOG.error(
+                    "Component health check failed",
+                    extra={"error_type": safe_exception_type_name(exc)},
+                )
                 return HealthReport(status=HealthStatus.UNHEALTHY, message="Health check failed.")
             finally:
                 if task is not None and self._running.get(name) is task:
