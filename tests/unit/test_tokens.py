@@ -316,10 +316,13 @@ async def test_bearer_authenticator_handles_missing_headers_and_verifier_failure
     def failing_verifier(_: str) -> Token:
         raise RuntimeError("provider detail must not cross the security boundary")
 
-    with pytest.raises(SecurityError, match="invalid"):
+    with pytest.raises(SecurityError, match="invalid") as caught:
         await BearerAuthenticator(failing_verifier).authenticate(
             Request("GET", "/", headers={"authorization": "Bearer credential"})
         )
+    assert caught.value.__cause__ is None
+    assert caught.value.__suppress_context__
+    assert "provider detail" not in str(caught.value)
 
     with pytest.raises(TypeError, match="Core Headers"):
         await authenticator.authenticate(SimpleNamespace(headers={}))  # type: ignore[arg-type]
