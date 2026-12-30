@@ -4,6 +4,11 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Security
+
+- Log administrative extension inspection failures by safe exception type without retaining raw
+  exception details.
+
 ### Documentation
 
 - Align Core README and charter statements with the separate Admin package that exists in the ecosystem.
