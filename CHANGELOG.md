@@ -6,6 +6,7 @@ All notable changes to this project are documented in this file.
 
 ### Security
 
+- Suppress provider verifier exception details when bearer authentication fails.
 - Log administrative extension inspection failures by safe exception type without retaining raw
   exception details.
 - Keep provider health-check exception messages out of logs and health responses.

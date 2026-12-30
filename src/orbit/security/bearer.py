@@ -82,8 +82,8 @@ class BearerAuthenticator:
             token = verifier(credential)
             if inspect.isawaitable(token):
                 token = await token
-        except Exception as exc:
-            raise self._invalid() from exc
+        except Exception:
+            raise self._invalid() from None
         if (
             not isinstance(token, Token)
             or token.is_expired()
