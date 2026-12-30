@@ -108,7 +108,7 @@ class MetricSnapshot:
                 or _NAME.fullmatch(name) is None
                 or not isinstance(value, str)
                 or len(value) > 256
-                or any(ord(character) < 32 or ord(character) == 127 for character in value)
+                or not value.isprintable()
             ):
                 raise ValueError("Metric snapshot labels must have valid names and text values.")
             labels[name] = value

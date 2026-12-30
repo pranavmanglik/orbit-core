@@ -85,6 +85,10 @@ def test_metric_snapshots_validate_exporter_boundaries() -> None:
         MetricSnapshot("metric", "unknown", {}, 1)  # type: ignore[arg-type]
     with pytest.raises(ValueError, match="kind"):
         MetricSnapshot("metric", [], {}, 1)  # type: ignore[arg-type]
+    with pytest.raises(ValueError, match="text values"):
+        MetricSnapshot("metric", "gauge", {"zone": "north\x85"}, 1)
+    with pytest.raises(ValueError, match="text values"):
+        MetricSnapshot("metric", "gauge", {"zone": "north\ud800"}, 1)
     with pytest.raises(ValueError, match="finite"):
         MetricSnapshot("metric", "gauge", {}, float("nan"))
     with pytest.raises(ValueError, match="counts"):
