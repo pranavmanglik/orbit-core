@@ -60,7 +60,7 @@ async def test_admin_inspection_rejects_non_awaitable_results() -> None:
 
 
 @pytest.mark.parametrize("failure", ["error", "timeout"])
-async def test_extension_failure_isolated_and_not_cached(failure):
+async def test_extension_failure_isolated_and_not_cached(failure, caplog):
     class Auth:
         async def authenticate(self, request):
             return Principal(
@@ -85,6 +85,7 @@ async def test_extension_failure_isolated_and_not_cached(failure):
         assert page.status == 200
         assert b"unavailable" in page.body
         assert b"secret" not in page.body
+        assert "secret backend credentials" not in caplog.text
         response = await client.request("GET", "/admin/extensions/backend")
         assert response.json()["code"] == "admin.extension-failed"
         assert response.headers["cache-control"] == "no-store"

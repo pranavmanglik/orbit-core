@@ -258,8 +258,11 @@ class AdminApplication:
                     if not isinstance(view, BaseModel):
                         raise TypeError("Admin contributions must return Pydantic models.")
                     views[path] = view.model_dump(mode="json")
-                except Exception:
-                    _LOG.exception("Administrative extension inspection failed")
+                except Exception as exc:
+                    _LOG.error(
+                        "Administrative extension inspection failed (error_type=%s).",
+                        safe_exception_type_name(exc),
+                    )
                     views[path] = {"status": "unavailable", "code": "admin.extension-failed"}
         if request.path in views:
             response = Response.json(views[request.path])
